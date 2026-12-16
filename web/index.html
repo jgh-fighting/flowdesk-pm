@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FlowDesk PM · 研效 PM</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%234f46e5'/%3E%3Ctext x='16' y='22' font-size='18' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E%E7%A0%94%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/styles/app.css">
+</head>
+<body>
+
+<!-- 登录页 -->
+<div class="login-wrap" id="loginView" hidden>
+  <div class="login-card">
+    <div class="login-brand">
+      <div class="brand-mark">研</div>
+      <div>
+        <div class="brand-name">研效 PM</div>
+        <div class="brand-tag">FlowDesk</div>
+      </div>
+    </div>
+    <h1>登录工作区</h1>
+    <p class="sub">内部研发团队 · 私有化部署 · 数据不出内网</p>
+    <form id="loginForm">
+      <div class="field">
+        <label>用户名</label>
+        <input name="username" autocomplete="username" placeholder="例如：alice" required>
+      </div>
+      <div class="field">
+        <label>密码</label>
+        <input name="password" type="password" autocomplete="current-password" placeholder="••••••••" required>
+      </div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center" type="submit">登录</button>
+      <div class="login-error" id="loginError"></div>
+    </form>
+    <div class="login-accounts">
+      <div class="t">演示账号（密码均为 demo1234）</div>
+      <div class="acct-chips">
+        <button class="acct-chip" data-acct="alice">alice · 管理员</button>
+        <button class="acct-chip" data-acct="bob">bob · 成员</button>
+        <button class="acct-chip" data-acct="carol">carol · 成员</button>
+        <button class="acct-chip" data-acct="dave">dave · 访客(只读)</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 应用 -->
+<div id="appView" hidden>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">研</div>
+      <span class="brand-name">研效 PM</span>
+      <span class="brand-tag">v1.1</span>
+    </div>
+    <div class="top-divider"></div>
+    <div class="project-switch" title="切换项目">
+      <span class="project-dot"></span>
+      <select id="projectSelect" aria-label="选择项目"></select>
+    </div>
+    <button class="btn btn-ghost btn-sm" id="newProjectBtn">＋ 新建项目</button>
+    <div class="spacer"></div>
+    <div class="search">
+      <span style="color:var(--text-3)">⌕</span>
+      <input type="text" id="searchInput" placeholder="搜索标题 / 编号…">
+    </div>
+    <button class="icon-btn" id="reportBtn" title="统计报表（周期时间与吞吐量）">▤</button>
+    <button class="icon-btn" id="integrationsBtn" title="集成设置（GitHub / CI Webhook）">⚙</button>
+    <button class="icon-btn" id="notifyBtn" title="通知" aria-label="通知">🔔<span class="n-badge" id="notifyCount" hidden></span></button>
+    <button class="icon-btn" id="activityBtn" title="活动流">◷</button>
+    <button class="icon-btn" id="membersBtn" title="成员与权限">☺</button>
+    <div class="user-chip" id="userChip" title="当前用户"></div>
+    <button class="icon-btn" id="logoutBtn" title="退出登录" aria-label="退出登录">⎋</button>
+  </header>
+
+  <div class="subhead">
+    <div>
+      <h1 id="boardTitle">项目看板</h1>
+      <div class="meta" id="boardMeta">—</div>
+    </div>
+    <div class="stats" id="stats"></div>
+  </div>
+
+  <div class="notify-panel" id="notifyPanel" hidden></div>
+
+  <div class="toolbar">
+    <div class="seg" id="viewSeg">
+      <button data-view="board" class="on">看板</button>
+      <button data-view="list">列表</button>
+    </div>
+    <select id="filterType" aria-label="按类型筛选">
+      <option value="">全部类型</option>
+    </select>
+    <select id="filterPriority" aria-label="按优先级筛选">
+      <option value="">全部优先级</option>
+    </select>
+    <select id="filterAssignee" aria-label="按负责人筛选">
+      <option value="">全部负责人</option>
+    </select>
+    <span class="readonly-tag" id="readonlyTag" hidden>只读（访客）</span>
+    <span class="spacer" style="flex:1"></span>
+    <span class="count" id="listCount"></span>
+    <button class="btn btn-primary btn-sm" id="newTaskBtn">＋ 新建任务</button>
+  </div>
+
+  <main id="board" class="board"></main>
+  <div id="listView" class="list" hidden></div>
+  <div id="emptyPage" class="empty-page" hidden>还没有项目，点击右上角「新建项目」开始。</div>
+</div>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-head">
+    <h3 id="drawerTitle">活动流</h3>
+    <button class="icon-btn" id="closeDrawer" style="margin-left:auto">✕</button>
+  </div>
+  <div class="drawer-body" id="activityList"></div>
+</aside>
+
+<div class="modal" id="modal">
+  <div class="modal-box" id="modalBox"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module" src="/js/app.js"></script>
+</body>
+</html>

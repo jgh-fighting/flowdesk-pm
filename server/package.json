@@ -1,0 +1,16 @@
+{
+  "name": "flowdesk-server",
+  "version": "1.1.0",
+  "private": true,
+  "description": "FlowDesk PM 后端服务（零依赖，Node 内置 HTTP + SQLite）",
+  "type": "commonjs",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/server.js",
+    "dev": "node --disable-warning=ExperimentalWarning --watch src/server.js",
+    "test": "node --disable-warning=ExperimentalWarning --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}
